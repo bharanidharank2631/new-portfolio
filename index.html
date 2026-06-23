@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharanidharan K - AI & Prompt Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            background: white;
+            margin-bottom: 2rem;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-grid h3 {
+            grid-column: 1 / -1;
+            color: #667eea;
+            font-size: 1.3rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Projects Section */
+        .project {
+            background: #f8f9fa;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .project h4 {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-badge {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .project-description {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .project-highlight {
+            background: white;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Relevance Section */
+        .relevance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .relevance-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+
+        .relevance-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .relevance-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                gap: 1rem;
+            }
+        }
+
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <h1>Bharanidharan K</h1>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#relevance">Role Fit</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1>AI Engineer & Prompt Optimization Specialist</h1>
+            <p>M.Tech Software Engineering | AI/ML Enthusiast | Python Developer</p>
+            <p style="font-size: 1rem; opacity: 0.95;">Transforming AI concepts into intelligent solutions | Passionate about LLMs and Generative AI</p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>I'm an AI-enthusiast software engineering student with a strong foundation in machine learning, Python programming, and full-stack development. With hands-on experience in developing AI-powered applications and ML models, I'm excited to dive deeper into Generative AI and prompt engineering—experimenting with cutting-edge LLMs like Claude, ChatGPT, and Gemini to build intelligent solutions.</p>
+            
+            <div class="about-grid">
+                <h3>Core Competencies</h3>
+                
+                <div class="skill-category">
+                    <h4>🤖 AI & Machine Learning</h4>
+                    <div class="skills-list">
+                        <span class="skill-tag">XGBoost</span>
+                        <span class="skill-tag">LightGBM</span>
+                        <span class="skill-tag">Deep Learning (CNN)</span>
+                        <span class="skill-tag">Data Preprocessing</span>
+                        <span class="skill-tag">Feature Engineering</span>
+                        <span class="skill-tag">Model Optimization</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>💻 Programming & Development</h4>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">Flask</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>🔧 Tools & Technologies</h4>
+                    <div class="skills-list">
+                        <span class="skill-tag">Git/GitHub</span>
+                        <span class="skill-tag">Google Colab</span>
+                        <span class="skill-tag">Pandas/NumPy</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>🎯 Prompt Engineering Ready</h4>
+                    <div class="skills-list">
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">System Design</span>
+                        <span class="skill-tag">Analytical Thinking</span>
+                        <span class="skill-tag">API Integration</span>
+                        <span class="skill-tag">Automation Workflows</span>
+                        <span class="skill-tag">Quick Learner</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>📍 Location:</strong> Vellore, Tamil Nadu | <strong>🎓 Education:</strong> M.Tech Integrated Software Engineering (VIT) - CGPA: 7.39/10 | <strong>📅 Expected Graduation:</strong> 2027
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects & AI Experience</h2>
+
+            <div class="project">
+                <h4>🌾 Crop Disease Prediction System</h4>
+                <div class="project-tech">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Deep Learning (CNN)</span>
+                    <span class="tech-badge">YOLO</span>
+                    <span class="tech-badge">Computer Vision</span>
+                    <span class="tech-badge">Image Processing</span>
+                    <span class="tech-badge">Progressive Web App</span>
+                </div>
+                <div class="project-description">
+                    <p><strong>Problem Solved:</strong> Built a full-stack AI application for real-time crop disease detection using YOLO-based deep learning models.</p>
+                    <p><strong>Technical Implementation:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Processed and analyzed 1,000+ crop images for disease identification</li>
+                        <li>Implemented CNN-based computer vision pipeline with 85%+ prediction accuracy</li>
+                        <li>Built Progressive Web App enabling live camera feed and image uploads</li>
+                        <li>Designed data preprocessing and model integration workflow</li>
+                    </ul>
+                </div>
+                <div class="project-highlight">
+                    ✓ Relevant Skills: System design, full-stack development, AI model integration, user-facing AI solutions
+                </div>
+            </div>
+
+            <div class="project">
+                <h4>🏔️ Landslide Susceptibility Prediction using AI/ML</h4>
+                <div class="project-tech">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">XGBoost</span>
+                    <span class="tech-badge">LightGBM</span>
+                    <span class="tech-badge">Ensemble Learning</span>
+                    <span class="tech-badge">Gradio</span>
+                    <span class="tech-badge">Geospatial Data</span>
+                </div>
+                <div class="project-description">
+                    <p><strong>Problem Solved:</strong> Developed ML system to identify high-risk landslide zones using geospatial data analysis.</p>
+                    <p><strong>Technical Implementation:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Designed ensemble learning approach combining XGBoost and LightGBM</li>
+                        <li>Improved prediction accuracy through advanced feature engineering</li>
+                        <li>Deployed Gradio-based interactive interface for real-time risk assessment</li>
+                        <li>Implemented data visualization for intuitive user experience</li>
+                    </ul>
+                </div>
+                <div class="project-highlight">
+                    ✓ Relevant Skills: Model optimization, ensemble methods, UI/UX for AI tools, real-time predictions
+                </div>
+            </div>
+
+            <div class="project">
+                <h4>💳 Merchant Payment System Using Blockchain</h4>
+                <div class="project-tech">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Flask</span>
+                    <span class="tech-badge">Ethereum</span>
+                    <span class="tech-badge">Smart Contracts</span>
+                    <span class="tech-badge">REST APIs</span>
+                    <span class="tech-badge">QR Generation</span>
+                </div>
+                <div class="project-description">
+                    <p><strong>Problem Solved:</strong> Built peer-to-peer payment gateway enabling direct Ethereum transactions with enhanced security.</p>
+                    <p><strong>Technical Implementation:</strong></p>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Developed REST APIs for wallet-based authentication and transaction handling</li>
+                        <li>Implemented blockchain-based security using Ethereum wallet credentials</li>
+                        <li>Built dynamic backend with QR generation for secure wallet addressing</li>
+                        <li>Ensured data integrity through smart contract implementation</li>
+                    </ul>
+                </div>
+                <div class="project-highlight">
+                    ✓ Relevant Skills: API design, system architecture, backend development, problem-solving mindset
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Relevance Section -->
+    <section id="relevance">
+        <div class="container">
+            <h2>Why I'm Perfect for This Role</h2>
+            
+            <p style="margin-bottom: 2rem; font-size: 1.05rem;">
+                The Prompt Engineer Intern role is the perfect next step in my AI journey. I bring a unique combination of hands-on AI/ML experience and programming expertise, with genuine enthusiasm for experimenting with LLMs and building intelligent solutions.
+            </p>
+
+            <div class="relevance-grid">
+                <div class="relevance-card">
+                    <h4>✅ AI Foundation & Experimentation</h4>
+                    <p>Strong background in developing ML models and AI systems. Already experienced with prompt-driven development through Gradio interfaces and interactive AI applications. Eager to deepen expertise in LLMs and Generative AI.</p>
+                </div>
+
+                <div class="relevance-card">
+                    <h4>✅ Programming Expertise</h4>
+                    <p>Proficient in Python, Java, and C/C++ with hands-on REST API development. Can quickly pick up AI frameworks and tools. Strong understanding of APIs and JSON for AI/ML tool integration.</p>
+                </div>
+
+                <div class="relevance-card">
+                    <h4>✅ Full-Stack AI Development</h4>
+                    <p>Built complete AI systems from data preprocessing to model deployment. Experience with both backend (Flask) and frontend interfaces. Understand entire AI pipeline from problem to production.</p>
+                </div>
+
+                <div class="relevance-card">
+                    <h4>✅ Problem-Solving Mindset</h4>
+                    <p>Track record of solving complex problems through innovative approaches. Comfortable experimenting with different techniques and iterating based on results—core to prompt engineering.</p>
+                </div>
+
+                <div class="relevance-card">
+                    <h4>✅ Rapid Learner</h4>
+                    <p>Self-driven learner pursuing M.Tech while building multiple AI projects. Recently completed NVIDIA Deep Learning certification. Proactively staying updated with AI/ML trends.</p>
+                </div>
+
+                <div class="relevance-card">
+                    <h4>✅ Collaborative Team Player</h4>
+                    <p>Experience with Agile methodologies. Strong communication skills demonstrated through project documentation. Comfortable collaborating across engineering, product, and business teams.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: #667eea15; border-radius: 6px; border-left: 4px solid #667eea;">
+                <h4 style="color: #667eea; margin-bottom: 1rem;">🎯 Role-Specific Alignment</h4>
+                <ul style="margin-left: 1.5rem; color: #555; line-height: 1.8;">
+                    <li><strong>Design & Optimize Prompts:</strong> AI model development experience gives me intuition for what makes effective prompts. Ready to explore zero-shot, few-shot, chain-of-thought, and role-based techniques.</li>
+                    <li><strong>Build AI-Driven Solutions:</strong> Proven ability to develop end-to-end AI systems. Can immediately contribute to coding, debugging, and automation solutions.</li>
+                    <li><strong>Create Reusable Libraries:</strong> Strong software engineering background enables building scalable, maintainable prompt libraries and workflows.</li>
+                    <li><strong>Evaluate AI Outputs:</strong> ML background includes extensive experience with model evaluation, accuracy metrics, and output refinement—directly applicable to evaluating LLM responses.</li>
+                    <li><strong>Work with APIs & Automation:</strong> REST API development and automation tool experience prepare me to work with LLM APIs and build intelligent workflows.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Learning -->
+    <section>
+        <div class="container">
+            <h2>Certifications & Continuous Learning</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>NVIDIA Fundamentals of Deep Learning - 2025</h4>
+                    <p style="color: #666;">Advanced understanding of neural networks, CNNs, and deep learning concepts essential for working with LLMs.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>M.Tech Integrated Software Engineering (VIT) - In Progress</h4>
+                    <p style="color: #666;">Expected Graduation: 2027 | CGPA: 7.39/10 | Focus on system design, software architecture, and advanced algorithmic thinking.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>AI Tools & LLM Exploration</h4>
+                    <p style="color: #666;">Actively experimenting with ChatGPT, Claude, and Gemini for learning and project development. Hands-on experience with prompt design through various use cases.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 2rem;">
+                <strong>🚀 Growth Mindset:</strong> I'm a self-driven learner constantly exploring new AI technologies and frameworks. The Prompt Engineer Intern role aligns perfectly with my passion for cutting-edge AI and LLMs, offering the ideal platform to deepen expertise while contributing to real business solutions.
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>I'm excited about the opportunity to join your team as a Prompt Engineer Intern. I bring genuine passion for AI/LLMs, strong technical fundamentals, and a proven ability to develop intelligent solutions.</p>
+            
+            <div class="contact-links" style="justify-content: flex-start; margin-top: 2rem;">
+                <a href="mailto:kumaresansksvn@gmail.com" class="cta-button">📧 Email Me</a>
+                <a href="tel:+916382647500" class="cta-button">📱 Call Me</a>
+                <a href="https://github.com" class="cta-button" target="_blank">💻 GitHub Profile</a>
+                <a href="https://linkedin.com" class="cta-button" target="_blank">🔗 LinkedIn</a>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 1.5rem; background: #f8f9fa; border-radius: 6px;">
+                <h4 style="color: #667eea; margin-bottom: 0.5rem;">📍 Location & Availability</h4>
+                <p><strong>Current Location:</strong> Vellore, Tamil Nadu</p>
+                <p><strong>Position Location:</strong> Bangalore (Ready for Onsite)</p>
+                <p><strong>Duration:</strong> Available for 6-Month Internship</p>
+                <p style="margin-top: 1rem; color: #666;">Flexible and ready to relocate to Bangalore for this opportunity. Can start immediately upon selection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Bharanidharan K</strong> | AI Engineer & Prompt Engineering Enthusiast</p>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">
+                📧 kumaresansksvn@gmail.com | 📱 +91 6382647500 | 🔗 <a href="https://linkedin.com" style="color: white; text-decoration: underline;">LinkedIn</a> | <a href="https://github.com" style="color: white; text-decoration: underline;">GitHub</a>
+            </p>
+            <p style="margin-top: 1rem; opacity: 0.8; font-size: 0.9rem;">© 2025 Bharanidharan K. All rights reserved. | Ready to revolutionize AI with Prompt Engineering</p>
+        </div>
+    </footer>
+</body>
+</html>
